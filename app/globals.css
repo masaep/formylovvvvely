@@ -1,0 +1,109 @@
+/* ── Google Fonts (must be first import) ─────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+@import 'tailwindcss';
+
+/* ── Tailwind v4 theme tokens ─────────────────────────────── */
+@theme {
+  --color-bg: #FFF8F7;
+  --color-cream: #FFFDF8;
+  --color-soft-pink: #F8DDE5;
+  --color-dusty-pink: #E8B8C5;
+  --color-rose: #C98297;
+  --color-burgundy: #7A4053;
+  --color-text-dark: #3D2A31;
+  --color-text-soft: #8D7B82;
+  --color-text-mid: #5C4048;
+
+  --font-serif: 'Cormorant Garamond', var(--font-cormorant), Georgia, serif;
+  --font-sans: 'DM Sans', var(--font-dm-sans), system-ui, sans-serif;
+
+  --animate-float-slow: float 6s ease-in-out infinite;
+  --animate-pulse-gentle: pulseGentle 2.5s ease-in-out infinite;
+
+  --shadow-soft: 0 4px 20px rgba(201,130,151,0.12);
+  --shadow-card: 0 4px 20px rgba(61,42,49,0.08), 0 1px 4px rgba(61,42,49,0.05);
+  --shadow-glow: 0 8px 30px rgba(201,130,151,0.35);
+}
+
+/* ── Keyframes ────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulseGentle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* ── Base resets ──────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: #FFF8F7;
+  color: #3D2A31;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent iOS bounce scroll on the root */
+body {
+  position: fixed;
+  inset: 0;
+  touch-action: manipulation;
+}
+
+/* ── Typography defaults ──────────────────────────────────── */
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: #3D2A31;
+}
+
+p, button, input, label {
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+/* ── Remove number input arrows ───────────────────────────── */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* ── Reduced motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Custom scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #E8B8C5;
+  border-radius: 99px;
+}
+
+/* ── Selection color ──────────────────────────────────────── */
+::selection {
+  background: #F8DDE5;
+  color: #7A4053;
+}

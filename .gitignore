@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+
+# next.js build
+.next/
+out/
+
+# environment variables
+.env
+.env.local
+.env*.local
+
+# debug logs
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# vercel
+.vercel
+
+# large media (kept locally, not in git)
+*.mp3
+*.mp4
+*.mov
